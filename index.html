@@ -1,37 +1,206 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AG Centro Automotivo — protótipo Orbit</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:#0b1220;color:#fff}header{padding:28px 20px;text-align:center;background:linear-gradient(160deg,#0b1220,#f59e0b33)}h1{margin:6px 0;font-size:34px}.acc{color:#f59e0b}.sub{opacity:.85}.badge{display:inline-block;border:1px solid #f59e0b;color:#f59e0b;padding:4px 10px;border-radius:99px;font-size:13px}
-nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:14px}button{background:#ffffff14;color:#fff;border:1px solid #ffffff33;padding:10px 14px;border-radius:12px;cursor:pointer}button.on{background:#f59e0b;color:#111;font-weight:700}
-main{max-width:760px;margin:auto;padding:0 16px 40px}.card{background:#ffffff0d;border:1px solid #ffffff1f;border-radius:18px;padding:18px;margin:14px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.svc{padding:14px;border:1px solid #f59e0b55;border-radius:14px;cursor:pointer}.svc.sel{background:#f59e0b;color:#111;font-weight:700}
-input,select,textarea{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ffffff33;background:#00000055;color:#fff}.cta{width:100%;background:#f59e0b;color:#111;font-weight:800;padding:15px}
-.chat{background:#0b141a;border-radius:16px;padding:14px}.msg{max-width:82%;padding:10px 12px;border-radius:12px;margin:8px 0;background:#1f2c34}.msg.me{margin-left:auto;background:#005c4b}
-.row{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid #ffffff1a;padding:12px 0}.stamp{display:inline-flex;width:38px;height:38px;border:2px dashed #f59e0b;border-radius:50%;align-items:center;justify-content:center;margin:3px}.stamp.full{background:#f59e0b;color:#111}
-.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.kpi div{background:#ffffff0d;padding:16px;border-radius:14px;text-align:center}.kpi b{font-size:26px;color:#f59e0b;display:block}small{opacity:.7}
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AG Centro Automotivo — Orçamento e revisão em Barueri</title>
+<meta name="description" content="Protótipo Orbit para AG Centro Automotivo, Rua das Ostras 211, Jardim Paraíso, Barueri. Orçamento de revisão pelo WhatsApp e lembrete de troca de óleo.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{font-family:Barlow,system-ui,sans-serif;background:#0b0b0d;color:#f4f1ea;line-height:1.55}
+:root{--red:#e10600;--red2:#ff2a1f;--panel:#141418;--line:#2a2a31;--mut:#b8b3a8;--ok:#25d366}
+h1,h2,h3{font-family:"Chakra Petch",sans-serif;text-transform:uppercase;letter-spacing:.02em;line-height:1.02}
+a{color:inherit}.wrap{max-width:1180px;margin:auto;padding:0 20px}
+.top{position:fixed;inset:0 0 auto;z-index:50;background:rgba(11,11,13,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;padding-top:12px;padding-bottom:12px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}.badge{width:46px;height:46px;background:var(--red);clip-path:polygon(0 0,100% 0,100% 72%,72% 100%,0 100%);display:grid;place-items:center;font-family:"Chakra Petch";font-weight:700;font-size:20px;color:#fff}
+.logo b{font-family:"Chakra Petch";text-transform:uppercase;font-size:17px;display:block;line-height:1}.logo small{color:var(--mut);letter-spacing:.22em;text-transform:uppercase;font-size:10px}
+nav{margin-left:auto;display:flex;gap:22px;font-size:14px;font-weight:600}nav a{text-decoration:none;color:#ddd}nav a:hover{color:var(--red2)}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--red);color:#fff;border:0;padding:14px 22px;font:700 15px Barlow;cursor:pointer;text-decoration:none;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%);transition:.2s}.btn:hover{background:var(--red2);transform:translateY(-2px)}
+.btn.ghost{background:transparent;border:1px solid #555;clip-path:none}.btn.wa{background:var(--ok);color:#062b16}
+.hero{min-height:100svh;display:flex;align-items:flex-end;position:relative;background:url(assets/hero.jpg?v=2) center/cover}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,5,7,.94) 8%,rgba(5,5,7,.55) 55%,rgba(5,5,7,.15)),linear-gradient(0deg,#0b0b0d,transparent 45%)}
+.hero .wrap{position:relative;padding:150px 20px 70px;width:100%}
+.kicker{color:var(--red2);font-weight:700;letter-spacing:.28em;text-transform:uppercase;font-size:12px;display:flex;align-items:center;gap:12px}.kicker:before{content:"";width:42px;height:3px;background:var(--red)}
+.hero h1{font-size:clamp(44px,8.5vw,104px);margin:18px 0}.hero h1 span{color:transparent;-webkit-text-stroke:2px #fff}.hero h1 em{color:var(--red2);font-style:normal}
+.hero p{max-width:560px;font-size:19px;color:#e6e1d6}.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.stripes{display:flex;gap:6px;margin-top:44px}.stripes i{height:8px;background:var(--red);transform:skewX(-24deg)}.stripes i:nth-child(1){width:120px}.stripes i:nth-child(2){width:52px;opacity:.65}.stripes i:nth-child(3){width:24px;opacity:.35}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border-block:1px solid var(--line)}
+.facts div{background:#101014;padding:22px}.facts b{font-family:"Chakra Petch";font-size:24px;display:block}.facts span{color:var(--mut);font-size:13px}
+section{padding:88px 0}.sec-head{max-width:720px;margin-bottom:42px}.sec-head h2{font-size:clamp(32px,5vw,54px);margin:14px 0}.sec-head p{color:var(--mut);font-size:17px}
+.marquee{overflow:hidden;border-block:1px solid var(--line);background:var(--red);color:#fff;padding:12px 0;font-family:"Chakra Petch";font-weight:700;text-transform:uppercase;white-space:nowrap}
+.marquee div{display:inline-block;animation:mq 26s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);padding:26px;position:relative;overflow:hidden;cursor:pointer;text-align:left;color:inherit;font:inherit;width:100%}
+.card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--red);transform:scaleY(0);transition:.25s;transform-origin:top}.card:hover:before,.card.sel:before{transform:scaleY(1)}
+.card.sel{border-color:var(--red)}.card .num{font-family:"Chakra Petch";color:#555;font-size:13px}.card h3{font-size:21px;margin:10px 0 8px}.card p{color:var(--mut);font-size:15px}.card .go{color:var(--red2);font-weight:700;font-size:14px;margin-top:14px;display:block}
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}.split>img{width:100%;height:520px;object-fit:cover;clip-path:polygon(0 0,100% 0,100% calc(100% - 44px),calc(100% - 44px) 100%,0 100%)}
+.check{list-style:none;padding:0;display:grid;gap:14px;margin-top:24px}.check li{display:flex;gap:12px}.check svg{flex:none;margin-top:3px}
+.wizard{background:linear-gradient(160deg,#17171c,#101013);border:1px solid var(--line);padding:30px}
+.steps{display:flex;gap:8px;margin-bottom:26px}.steps i{flex:1;height:5px;background:#2c2c33}.steps i.on{background:var(--red)}
+.wiz h3{font-size:26px;margin-bottom:6px}.wiz .sub{color:var(--mut);margin-bottom:20px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}.chip{background:#1d1d23;border:1px solid #3a3a43;color:#eee;padding:11px 16px;font:600 15px Barlow;cursor:pointer;border-radius:999px}.chip.sel{background:var(--red);border-color:var(--red);color:#fff}
+label{display:block;font-weight:600;margin:18px 0 7px}input,select,textarea{width:100%;background:#0e0e11;border:1px solid #3a3a43;color:#fff;padding:14px;font:500 16px Barlow;border-radius:4px}
+input[type=range]{accent-color:var(--red);padding:0}.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.wiz-nav{display:flex;justify-content:space-between;gap:12px;margin-top:28px}.hidden{display:none!important}
+.summary{background:#0e0e11;border-left:4px solid var(--red);padding:20px;white-space:pre-line;font-size:16px}
+.phone{max-width:400px;margin:auto;background:#0b141a;border:1px solid #2a3942;border-radius:34px;padding:14px;box-shadow:0 30px 70px rgba(0,0,0,.55)}
+.screen{background:#0b141a;border-radius:24px;overflow:hidden}.wa-head{background:#1f2c34;padding:14px 16px;display:flex;gap:12px;align-items:center}.wa-head .badge{width:38px;height:38px;font-size:15px}.wa-head b{display:block;line-height:1.1}.wa-head small{color:#8696a0}
+.chat{padding:18px 14px;min-height:340px;max-height:460px;overflow:auto;background:radial-gradient(circle at 20% 10%,#12202a,#0b141a 60%);display:flex;flex-direction:column;gap:9px}
+.msg{max-width:84%;padding:10px 13px;border-radius:12px;font-size:14.5px;white-space:pre-line;animation:pop .3s}@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+.msg.in{background:#1f2c34;align-self:flex-start;border-top-left-radius:2px}.msg.out{background:#005c4b;align-self:flex-end;border-top-right-radius:2px}
+.quick{display:flex;flex-wrap:wrap;gap:8px;padding:12px;background:#111b21}.quick button{background:transparent;border:1px solid #25d366;color:#25d366;border-radius:999px;padding:8px 13px;font:600 13px Barlow;cursor:pointer}
+.kanban{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.col{background:#101014;border:1px solid var(--line);padding:16px;min-height:230px}
+.col h3{font-size:15px;display:flex;justify-content:space-between;margin-bottom:14px}.col h3 span{background:var(--red);border-radius:999px;padding:0 9px}
+.job{background:#1b1b21;border:1px solid #30303a;padding:14px;margin-bottom:10px;cursor:pointer}.job:hover{border-color:var(--red)}.job b{display:block}.job small{color:var(--mut)}.job .tag{color:var(--red2);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.dash{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.metric{background:var(--panel);border:1px solid var(--line);padding:24px}.metric b{font-family:"Chakra Petch";font-size:38px;display:block}.metric span{color:var(--mut)}
+.bars{display:grid;gap:12px;margin-top:26px}.bar{display:grid;grid-template-columns:150px 1fr 44px;gap:14px;align-items:center;font-size:14px}.bar i{height:14px;background:#24242b;display:block}.bar i b{display:block;height:100%;background:linear-gradient(90deg,var(--red),#ff7a45);width:0;transition:width 1s}
+.stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;max-width:560px}.stamp{aspect-ratio:1;border:2px dashed #444;display:grid;place-items:center;font-family:"Chakra Petch";font-weight:700;color:#666;cursor:pointer;background:#121216;font-size:18px}.stamp.on{border:2px solid var(--red);background:var(--red);color:#fff;transform:rotate(-3deg)}
+.note{color:var(--mut);font-size:13px;margin-top:16px}footer{border-top:1px solid var(--line);padding:44px 0 110px;color:var(--mut)}
+.float{position:fixed;right:18px;bottom:18px;z-index:60;background:var(--ok);color:#062b16;font:700 15px Barlow;padding:15px 20px;border-radius:999px;text-decoration:none;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.reveal{opacity:0;transform:translateY(24px);transition:.7s}.reveal.vis{opacity:1;transform:none}
+@media(max-width:860px){nav{display:none}.facts,.svc,.kanban,.dash{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}.split>img{height:320px}.row{grid-template-columns:1fr}.bar{grid-template-columns:104px 1fr 36px}section{padding:60px 0}}
+@media(max-width:520px){.facts,.svc,.kanban,.dash{grid-template-columns:1fr}}
 </style></head><body>
-<header><div style="font-size:52px">🔧</div><span class="badge">Protótipo Orbit · Automação de orçamento + lembrete de revisão</span><h1>AG Centro Automotivo</h1><p class="sub">Barueri · Rua das Ostras 211, Jardim Paraíso<br>@ag.centroautomotivo · WhatsApp 11 96627-8069</p></header>
-<nav><button class="on" onclick="tab('cliente',this)">Cliente</button><button onclick="tab('dono',this)">Dono</button><button onclick="tab('whats',this)">WhatsApp</button><button onclick="tab('dash',this)">Dashboard</button></nav>
-<main>
-<section id="cliente"><div class="card"><h2>Pedir orçamento de revisão</h2><div class="grid" id="svcs"></div>
-<input id="nome" placeholder="Seu nome"><input id="tel" placeholder="Seu WhatsApp">
-<select id="quando"><option>Hoje</option><option>Amanhã de manhã</option><option>Amanhã à tarde</option><option>Sábado</option></select>
-<textarea id="obs" placeholder="Detalhe do pedido (ex.: modelo, bairro, objetivo)"></textarea>
-<button class="cta" onclick="enviar()">Enviar pedido →</button><p id="ok"></p></div>
-<div class="card"><h3>⭐ Fidelidade</h3><div id="stamps"></div><small>Selinho a cada atendimento confirmado. Benefício definido pela casa (exemplo na demo).</small></div></section>
-<section id="dono" hidden><div class="card"><h2>Painel do dono — fila de hoje</h2><div id="fila"></div></div></section>
-<section id="whats" hidden><div class="card chat"><h2>💬 WhatsApp automático</h2><div id="chat"></div><button onclick="responder()">Cliente responde: “Confirmado!”</button></div></section>
-<section id="dash" hidden><div class="card"><h2>Dashboard da semana <small>(números fictícios da demo)</small></h2><div class="kpi"><div><b id="k1">23</b>pedidos</div><div><b>87%</b>confirmados</div><div><b>9</b>retornos lembrados</div></div><p>Fluxo: cliente pede pelo link → cai organizado aqui → confirmação e lembrete no WhatsApp → retorno programado, sem conversa solta.</p></div></section>
-<p style="text-align:center"><small>Protótipo demonstrativo feito pela Orbit para AG Centro Automotivo. Nenhuma mensagem real é enviada.</small></p>
-</main><script>
-const SVCS=["Mecânica geral", "Elétrica", "Injeção eletrônica", "ABS / Air bag", "Ar-condicionado"];let sel=SVCS[0],stamps=3;
-let fila=[{n:"Maria (demo)",s:SVCS[0],st:"Novo"},{n:"Carlos (demo)",s:SVCS[1]||SVCS[0],st:"Confirmado"}];
-function tab(id,b){document.querySelectorAll('section').forEach(s=>s.hidden=s.id!=id);document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on')}
-function drawSvcs(){svcs.innerHTML=SVCS.map(s=>`<div class="svc ${s==sel?'sel':''}" onclick="sel='${s}';drawSvcs()">${s}</div>`).join('')}
-function drawFila(){filaEl=document.getElementById('fila');filaEl.innerHTML=fila.map((f,i)=>`<div class="row"><span><b>${f.n}</b><br>${f.s} · ${f.st}</span><button onclick="avancar(${i})">Avançar →</button></div>`).join('')||'Fila vazia'}
-function avancar(i){const ordem=["Novo","Confirmado","Em atendimento","Concluído"];let j=ordem.indexOf(fila[i].st);if(j<3)fila[i].st=ordem[j+1];if(fila[i].st=="Concluído"){stamps=Math.min(8,stamps+1);drawStamps()}drawFila()}
-function drawStamps(){stampsEl=document.getElementById('stamps');stampsEl.innerHTML=Array.from({length:8},(_,i)=>`<span class="stamp ${i<stamps?'full':''}">${i<stamps?'★':i+1}</span>`).join('')}
-function enviar(){let n=nome.value||"Cliente";fila.unshift({n,s:sel+" · "+quando.value,st:"Novo"});drawFila();document.getElementById('k1').textContent=+document.getElementById('k1').textContent+1;
-chat.innerHTML=`<div class="msg">Oi, ${n}! Aqui é da AG Centro Automotivo 👋 Recebemos seu pedido: <b>${sel}</b> (${quando.value}). Já confirmamos por aqui e te lembramos antes, tá?</div>`;
-ok.textContent="✅ Pedido enviado! Veja nas abas Dono e WhatsApp como ele chega organizado."}
-function responder(){chat.innerHTML+=`<div class="msg me">Confirmado! 👍</div><div class="msg">Perfeito! Te esperamos. Qualquer mudança é só chamar aqui.</div>`;if(fila[0]){fila[0].st="Confirmado";drawFila()}}
-drawSvcs();drawFila();drawStamps();
-chat.innerHTML=`<div class="msg">Oi! Aqui é da AG Centro Automotivo. Seu horário está chegando — confirma pra gente? Responda <b>SIM</b> 👍</div>`;
+<header class="top"><div class="wrap"><a class="logo" href="#"><span class="badge">AG</span><span><b>AG Centro Automotivo</b><small>Jardim Paraíso · Barueri</small></span></a>
+<nav><a href="#servicos">Serviços</a><a href="#orcamento">Orçamento</a><a href="#painel">Painel do dono</a><a href="#fidelidade">Fidelidade</a></nav>
+<a class="btn wa" style="margin-left:auto;padding:11px 18px" href="https://wa.me/5511966278069" target="_blank" rel="noopener">WhatsApp</a></div></header>
+<div class="hero"><div class="wrap">
+<p class="kicker">Rua das Ostras, 211 · Jardim Paraíso · Barueri</p>
+<h1>Cuidado que<br>seu carro <span>merece.</span><br><em>Confiança</em> que<br>você procura.</h1>
+<p>Revisão completa, mecânica geral, elétrica, injeção eletrônica, ABS, airbag e ar-condicionado — com orçamento pedido em menos de um minuto, direto no WhatsApp da AG.</p>
+<div class="cta"><a class="btn" href="#orcamento">Montar meu orçamento</a><a class="btn ghost" href="#servicos">Ver serviços</a></div>
+<div class="stripes"><i></i><i></i><i></i></div>
+<p class="note">Foto ilustrativa do segmento (Pexels). Identidade, serviços e contatos reais da AG Centro Automotivo.</p>
+</div></div>
+<div class="facts wrap" style="padding:0"><div><b>Seg–Sex</b><span>8h às 18h</span></div><div><b>Sábado</b><span>8h às 14h</span></div><div><b>@ag.centroautomotivo</b><span>Instagram da oficina</span></div><div><b>11 96627-8069</b><span>WhatsApp direto</span></div></div>
+<div class="marquee"><div id="mq"></div></div>
+<section id="servicos"><div class="wrap">
+<div class="sec-head reveal"><p class="kicker">Serviços reais da AG</p><h2>Toque num serviço e ele já entra no orçamento</h2><p>Lista tirada do Instagram e da divulgação da própria oficina. Nada de serviço inventado para encher página.</p></div>
+<div class="svc" id="svcGrid"></div></div></section>
+<section style="background:#0e0e11"><div class="wrap split">
+<div class="reveal"><p class="kicker">Por que a AG</p><h2 style="font-size:clamp(32px,5vw,52px);margin:14px 0">Não leve seu carro em qualquer lugar</h2>
+<p style="color:var(--mut)">É o que a própria AG diz na divulgação dela — e é verdade: revisão completa pede profissional qualificado, equipamento moderno e preço honesto, sem trocar peça no escuro.</p>
+<ul class="check">
+<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e10600" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg>Diagnóstico antes de orçamento fechado: você aprova sabendo o que é.</li>
+<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e10600" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg>Do óleo ao sistema eletrônico, tudo na mesma oficina, no Jardim Paraíso.</li>
+<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e10600" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg>Qualidade, confiança e garantia — o selo que a AG já usa.</li></ul></div>
+<img class="reveal" src="assets/motor.jpg?v=2" alt="Mecânico trabalhando no motor de um carro (foto ilustrativa Pexels)">
+</div></section>
+<section id="orcamento"><div class="wrap">
+<div class="sec-head reveal"><p class="kicker">Produto Orbit · Automação de orçamento</p><h2>Orçamento de revisão em 4 passos</h2><p>Em vez de “quanto custa?” solto no WhatsApp e resposta horas depois, o cliente monta o pedido guiado. A AG recebe tudo organizado e responde com valor e horário.</p></div>
+<div class="split" style="align-items:start">
+<div class="wizard wiz reveal">
+<div class="steps" id="steps"><i class="on"></i><i></i><i></i><i></i></div>
+<div class="wstep" data-s="0"><h3>1 · Seu carro</h3><p class="sub">Marca, modelo e ano. É isso que define peça e mão de obra.</p>
+<div class="row"><div><label>Marca</label><select id="marca"><option>Volkswagen</option><option>Fiat</option><option>Chevrolet</option><option>Hyundai</option><option>Toyota</option><option>Honda</option><option>Renault</option><option>Outra</option></select></div>
+<div><label>Modelo</label><input id="modelo" placeholder="Ex.: Gol, Onix, HB20"></div></div>
+<div class="row"><div><label>Ano</label><input id="ano" inputmode="numeric" placeholder="Ex.: 2019"></div>
+<div><label>Quilometragem atual</label><input id="km" inputmode="numeric" placeholder="Ex.: 86.000 km"></div></div></div>
+<div class="wstep hidden" data-s="1"><h3>2 · O que o carro precisa?</h3><p class="sub">Pode marcar mais de um. São os serviços reais da AG.</p><div class="chips" id="svcChips"></div></div>
+<div class="wstep hidden" data-s="2"><h3>3 · Sintoma e urgência</h3><p class="sub">Barulho, luz no painel, vazamento, carro fervendo… conta do seu jeito.</p>
+<label>O que você percebeu?</label><textarea id="sintoma" rows="3" placeholder="Ex.: luz do ABS acesa e pedal de freio duro"></textarea>
+<label>Urgência: <span id="urgLabel">esta semana</span></label><input type="range" id="urg" min="0" max="2" step="1" value="1">
+<label>Seu nome</label><input id="nome" placeholder="Como a AG te chama no WhatsApp?"></div>
+<div class="wstep hidden" data-s="3"><h3>4 · Pronto para enviar</h3><p class="sub">É exatamente essa mensagem que chega no WhatsApp da AG — e o pedido entra na fila do painel abaixo.</p>
+<div class="summary" id="summary"></div>
+<div class="cta"><button class="btn wa" id="sendBtn">Enviar no WhatsApp da AG</button></div>
+<p class="note">Protótipo: o envio é simulado aqui dentro e o pedido aparece no painel do dono. Na versão real, abre o WhatsApp 11 96627-8069 já preenchido.</p></div>
+<div class="wiz-nav"><button class="btn ghost" id="prevBtn">Voltar</button><button class="btn" id="nextBtn">Continuar</button></div>
+</div>
+<div class="reveal"><div class="phone"><div class="screen">
+<div class="wa-head"><span class="badge">AG</span><div><b>AG Centro Automotivo</b><small>online · responde no horário comercial</small></div></div>
+<div class="chat" id="chat"></div>
+<div class="quick"><button data-q="orc">Quero orçamento de revisão</button><button data-q="oleo">Quando troco o óleo?</button><button data-q="onde">Onde vocês ficam?</button></div>
+</div></div>
+<p class="note" style="text-align:center">WhatsApp simulado e interativo — toque nos botões. Na versão real, a automação Orbit responde na hora e chama o dono quando precisa.</p>
+</div></div></div></section>
+<section style="background:#0e0e11"><div class="wrap split">
+<img class="reveal" src="assets/oleo.jpg?v=2" alt="Verificação de óleo do motor (foto ilustrativa Pexels)">
+<div class="reveal"><p class="kicker">Produto Orbit · Lembrete de óleo</p><h2 style="font-size:clamp(30px,4.5vw,48px);margin:14px 0">O cliente volta sozinho, na hora certa</h2>
+<p style="color:var(--mut)">Troca de óleo é o serviço que traz o cliente de volta. A automação guarda a km da última troca e avisa no WhatsApp quando estiver chegando a hora — sem o dono precisar lembrar de ninguém.</p>
+<label>Km da última troca: <b id="kmLastLabel">80.000 km</b></label><input type="range" id="kmLast" min="20000" max="180000" step="5000" value="80000">
+<label>Você roda por mês: <b id="kmMonthLabel">1.200 km</b></label><input type="range" id="kmMonth" min="300" max="4000" step="100" value="1200">
+<div class="summary" id="oilOut" style="margin-top:20px"></div></div>
+</div></section>
+<section id="painel"><div class="wrap">
+<div class="sec-head reveal"><p class="kicker">Painel do dono · Orbit</p><h2>A fila da oficina, sem caderno</h2><p>Todo orçamento do site e do WhatsApp cai aqui. Toque num carro para avançar o status: novo, diagnóstico, aprovado, pronto. <b>Dados fictícios de demonstração.</b></p></div>
+<div class="kanban" id="kanban"></div>
+<div class="dash" style="margin-top:34px">
+<div class="metric"><b data-count="47">0</b><span>orçamentos pedidos no mês (fictício)</span></div>
+<div class="metric"><b data-count="31">0</b><span>aprovados e executados (fictício)</span></div>
+<div class="metric"><b data-count="18">0</b><span>lembretes de óleo enviados (fictício)</span></div>
+<div class="metric"><b><span data-count="66">0</span>%</b><span>de orçamento que vira serviço (fictício)</span></div></div>
+<div class="bars" id="bars"></div>
+</div></section>
+<section id="fidelidade" style="background:#0e0e11"><div class="wrap split">
+<div class="reveal"><p class="kicker">Fidelidade AG</p><h2 style="font-size:clamp(30px,4.5vw,48px);margin:14px 0">Cinco revisões, a sexta com benefício</h2>
+<p style="color:var(--mut)">Cartão de fidelidade digital: cada revisão carimba aqui e no WhatsApp do cliente. Toque nos carimbos para simular. Sem papel perdido na gaveta do carro.</p>
+<p class="note" id="stampMsg">Toque para carimbar.</p></div>
+<div class="stamps reveal" id="stamps"></div>
+</div></section>
+<footer><div class="wrap">
+<p><b style="color:#fff">AG Centro Automotivo</b> · Rua das Ostras, 211 — Jardim Paraíso, Barueri/SP · Seg–Sex 8h–18h, Sáb 8h–14h<br>
+WhatsApp <a href="https://wa.me/5511966278069" target="_blank" rel="noopener">11 96627-8069</a> · Instagram <a href="https://www.instagram.com/ag.centroautomotivo/" target="_blank" rel="noopener">@ag.centroautomotivo</a></p>
+<p class="note">Protótipo criado pela Orbit para demonstração. Serviços, endereço, horários e contatos reais; fotos ilustrativas do segmento (Pexels); números do painel fictícios e rotulados.</p>
+</div></footer>
+<a class="float" href="https://wa.me/5511966278069" target="_blank" rel="noopener">Pedir orçamento</a>
+<script>
+const SVC=[["Revisão completa","Checklist do carro inteiro antes de viagem ou da km virar problema."],["Mecânica geral","Motor, embreagem e o que mais o carro pedir, com diagnóstico primeiro."],["Troca de óleo","Óleo e filtro certos pro seu motor, com lembrete da próxima troca."],["Freios e ABS","Pastilha, disco e sistema ABS revisados — segurança não espera."],["Suspensão","Amortecedor, bucha e bandeja: carro firme e sem barulho."],["Alinhamento e balanceamento","Direção reta, pneu gastando por igual e sem vibração."],["Injeção eletrônica","Diagnóstico eletrônico para achar a falha sem trocar peça à toa."],["Elétrica e airbag","Parte elétrica, bateria, alternador e sistema de airbag."],["Ar-condicionado","Carga, higienização e reparo para gelar de verdade."],["Motor","Reparo de motor com garantia do serviço."],["Embreagem","Kit completo e regulagem para o pedal voltar macio."],["Pneus","Troca de pneus com alinhamento e balanceamento na sequência."]];
+const grid=document.getElementById('svcGrid'),chips=document.getElementById('svcChips'),selected=new Set(['Revisão completa']);
+SVC.forEach(([n,d],i)=>{const c=document.createElement('button');c.className='card'+(selected.has(n)?' sel':'');
+c.innerHTML=`<span class="num">/${String(i+1).padStart(2,'0')}</span><h3>${n}</h3><p>${d}</p><span class="go">${selected.has(n)?'No orçamento ✓':'Adicionar ao orçamento +'}</span>`;
+c.onclick=()=>toggleSvc(n);grid.appendChild(c);
+const ch=document.createElement('button');ch.className='chip'+(selected.has(n)?' sel':'');ch.textContent=n;ch.onclick=()=>toggleSvc(n);chips.appendChild(ch);});
+function toggleSvc(n){selected.has(n)?selected.delete(n):selected.add(n);
+[...grid.children].forEach((c,i)=>{const on=selected.has(SVC[i][0]);c.classList.toggle('sel',on);c.querySelector('.go').textContent=on?'No orçamento ✓':'Adicionar ao orçamento +';});
+[...chips.children].forEach((c,i)=>c.classList.toggle('sel',selected.has(SVC[i][0])));buildSummary();}
+document.getElementById('mq').textContent=(SVC.map(s=>s[0]).join('  ///  ')+'  ///  ').repeat(2);
+let step=0;const stepsEl=[...document.querySelectorAll('.wstep')],dots=[...document.querySelectorAll('#steps i')];
+const urgTxt=['sem pressa, só pesquisando','esta semana','urgente, carro parado'];
+document.getElementById('urg').oninput=e=>document.getElementById('urgLabel').textContent=urgTxt[e.target.value];
+function showStep(){stepsEl.forEach((s,i)=>s.classList.toggle('hidden',i!==step));dots.forEach((d,i)=>d.classList.toggle('on',i<=step));
+document.getElementById('prevBtn').style.visibility=step?'visible':'hidden';
+document.getElementById('nextBtn').classList.toggle('hidden',step===3);if(step===3)buildSummary();}
+document.getElementById('nextBtn').onclick=()=>{if(step<3)step++;showStep();};
+document.getElementById('prevBtn').onclick=()=>{if(step>0)step--;showStep();};
+function val(id){return document.getElementById(id).value.trim();}
+function buildSummary(){const nome=val('nome')||'Cliente';const carro=[val('marca'),val('modelo'),val('ano')].filter(Boolean).join(' ');
+const txt=`Olá, AG Centro Automotivo! Sou ${nome}.\nQuero orçamento para: ${[...selected].join(', ')||'revisão'}.\nCarro: ${carro}${val('km')?' · '+val('km'):''}\nSintoma: ${val('sintoma')||'revisão preventiva'}\nUrgência: ${urgTxt[document.getElementById('urg').value]}.\nPodem me passar valor e horário?`;
+document.getElementById('summary').textContent=txt;return txt;}
+['marca','modelo','ano','km','sintoma','nome'].forEach(id=>document.getElementById(id).addEventListener('input',buildSummary));
+showStep();buildSummary();
+const chat=document.getElementById('chat');
+function msg(t,who='in',delay=0){setTimeout(()=>{const d=document.createElement('div');d.className='msg '+who;d.textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;},delay);}
+msg('Olá! Aqui é a AG Centro Automotivo, no Jardim Paraíso. Como posso ajudar seu carro hoje?');
+const replies={orc:['Quero orçamento de revisão','Perfeito. Me conta: qual carro e ano? E o que ele está apresentando?\n\nOu monta em 1 minuto no botão “Montar meu orçamento” aqui da página — chega tudo organizado pra gente responder com valor.'],
+oleo:['Quando troco o óleo?','A regra geral é a cada 10.000 km ou 6 meses, o que vier primeiro (confere no manual do seu carro).\n\nNa troca aqui na AG, a gente já deixa o lembrete automático: quando chegar perto, te chamamos no WhatsApp.'],
+onde:['Onde vocês ficam?','Rua das Ostras, 211 — Jardim Paraíso, Barueri.\nSeg a Sex, 8h às 18h · Sábado, 8h às 14h.\n\nQuer que eu já deixe seu orçamento na fila?']};
+document.querySelectorAll('.quick button').forEach(b=>b.onclick=()=>{const [q,a]=replies[b.dataset.q];msg(q,'out');msg('digitando…','in',500);setTimeout(()=>{if(chat.lastChild)chat.lastChild.remove();},1300);msg(a,'in',1400);});
+document.getElementById('sendBtn').onclick=()=>{msg(buildSummary(),'out');msg('Recebido! Seu pedido entrou na fila da AG. A gente confirma valor e horário por aqui mesmo. Obrigado pela confiança.','in',1100);
+addJob((val('nome')||'Cliente do site'),[...selected].slice(0,2).join(' + ')||'Revisão',0);
+document.getElementById('painel').scrollIntoView({behavior:'smooth'});};
+function oil(){const last=+document.getElementById('kmLast').value,per=+document.getElementById('kmMonth').value;
+document.getElementById('kmLastLabel').textContent=last.toLocaleString('pt-BR')+' km';
+document.getElementById('kmMonthLabel').textContent=per.toLocaleString('pt-BR')+' km';
+const months=Math.max(1,Math.round(10000/per));const d=new Date();d.setMonth(d.getMonth()+months);
+document.getElementById('oilOut').textContent=`Próxima troca por volta de ${(last+10000).toLocaleString('pt-BR')} km — em cerca de ${months} ${months>1?'meses':'mês'} (${d.toLocaleDateString('pt-BR',{month:'long',year:'numeric'})}).\nA automação avisa o cliente 15 dias antes, já com botão para pedir orçamento.`;}
+document.getElementById('kmLast').oninput=oil;document.getElementById('kmMonth').oninput=oil;oil();
+const COLS=['Novo pedido','Em diagnóstico','Aprovado','Pronto p/ retirar'];
+let jobs=[{n:'Carlos M. · Onix 2020',s:'Revisão completa',c:0},{n:'Fernanda L. · HB20 2019',s:'Freios e ABS',c:0},{n:'Roberto A. · Gol 2016',s:'Injeção eletrônica',c:1},{n:'Juliana P. · Argo 2022',s:'Troca de óleo',c:2},{n:'Marcos T. · Corolla 2018',s:'Suspensão',c:3}];
+function renderKanban(){const k=document.getElementById('kanban');k.innerHTML='';
+COLS.forEach((name,ci)=>{const col=document.createElement('div');col.className='col';
+col.innerHTML=`<h3>${name}<span>${jobs.filter(j=>j.c===ci).length}</span></h3>`;
+jobs.filter(j=>j.c===ci).forEach(j=>{const d=document.createElement('div');d.className='job';
+d.innerHTML=`<span class="tag">${j.s}</span><b>${j.n}</b><small>${ci<3?'Toque para avançar →':'Cliente avisado no WhatsApp ✓'}</small>`;
+d.onclick=()=>{if(j.c<3)j.c++;renderKanban();};col.appendChild(d);});k.appendChild(col);});}
+function addJob(n,s,c){jobs.unshift({n,s,c});renderKanban();}
+renderKanban();
+const barData=[['Revisão completa',82],['Troca de óleo',74],['Freios e ABS',58],['Suspensão',41],['Ar-condicionado',33]];
+document.getElementById('bars').innerHTML='<p class="note">Serviços mais pedidos (demonstração fictícia)</p>'+barData.map(([n,v])=>`<div class="bar"><span>${n}</span><i><b data-w="${v}"></b></i><span>${v}%</span></div>`).join('');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('vis');
+e.target.querySelectorAll('[data-count]').forEach(el=>{let t=+el.dataset.count,v=0;const iv=setInterval(()=>{v+=Math.ceil(t/28);if(v>=t){v=t;clearInterval(iv);}el.textContent=v;},36);});
+e.target.querySelectorAll('.bar i b').forEach(b=>b.style.width=b.dataset.w+'%');}),{threshold:.18});
+document.querySelectorAll('.reveal,#painel').forEach(el=>io.observe(el));
+const st=document.getElementById('stamps');let stamps=2;
+function renderStamps(){st.innerHTML='';for(let i=0;i<5;i++){const d=document.createElement('button');d.className='stamp'+(i<stamps?' on':'');d.textContent=i<stamps?'AG':(i+1);
+d.onclick=()=>{stamps=i+1;renderStamps();};st.appendChild(d);}
+document.getElementById('stampMsg').textContent=stamps>=5?'Cartão completo: benefício liberado na próxima revisão. A automação avisa o cliente sozinha.':`${stamps} de 5 carimbos. Faltam ${5-stamps} revisões para o benefício.`;}
+renderStamps();
 </script></body></html>
