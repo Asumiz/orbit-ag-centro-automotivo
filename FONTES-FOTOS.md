@@ -1,0 +1,5 @@
+# Fontes — AG Centro Automotivo (protótipo Orbit premium, refeito 2026-12-29)
+- Identidade real: Instagram @ag.centroautomotivo (bio: mecânica geral, elétrica, injeção eletrônica, ABS, airbag, ar-condicionado; Rua das Ostras 211, Jardim Paraíso, Barueri 06412-250; 83 seguidores, 9 posts) + divulgação Comercio Barueri (slogan "Cuidado que seu carro merece, confiança que você procura", selo qualidade/confiança/garantia, serviços: revisão, freios, motor, troca de óleo, embreagem, suspensão, alinhamento, balanceamento, pneus) + Places (Seg-Sex 8h-18h, Sáb 8h-14h, tel 11 96627-8069).
+- Paleta real da divulgação: preto + vermelho. Foto de perfil do Instagram não baixou (403 no CDN) — logo tipográfico AG, sem inventar logo.
+- Fotos ILUSTRATIVAS do segmento (Pexels, rotuladas na página): hero 12185933 (carro no elevador, garagem escura), motor 8478233, oleo 4315573, elevador 4116169.
+- Foco Orbit: automação de orçamento de revisão (wizard 4 passos -> WhatsApp + fila) e lembrete de troca de óleo. Painel/dashboard fictícios rotulados.
